@@ -22,7 +22,7 @@ const PRESETS = {
       deadline: '2026-12-31',
       reason: 'Achieve financial runway to support bootstrap development.',
       priority: 'High',
-      progress: 35,
+      progress: 0,
       status: 'In Progress'
     },
     {
@@ -32,7 +32,7 @@ const PRESETS = {
       deadline: '2026-09-30',
       reason: 'Validate core service offerings and build SaaS pipeline.',
       priority: 'High',
-      progress: 20,
+      progress: 0,
       status: 'In Progress'
     },
     {
@@ -42,7 +42,7 @@ const PRESETS = {
       deadline: '2026-08-31',
       reason: 'Implement cutting-edge cognitive features into projects.',
       priority: 'Medium',
-      progress: 60,
+      progress: 0,
       status: 'In Progress'
     },
     {
@@ -52,7 +52,7 @@ const PRESETS = {
       deadline: '2026-10-15',
       reason: 'Create the first proprietary automation product.',
       priority: 'High',
-      progress: 10,
+      progress: 0,
       status: 'In Progress'
     },
     {
@@ -62,18 +62,18 @@ const PRESETS = {
       deadline: '2026-08-15',
       reason: 'Forge unbreakable execution habits and self-mastery.',
       priority: 'High',
-      progress: 45,
+      progress: 0,
       status: 'In Progress'
     }
   ],
   streaks: [
-    { name: 'Cold Calling', currentStreak: 5, longestStreak: 12, lastCompletedDate: '' },
-    { name: 'Exercise', currentStreak: 3, longestStreak: 15, lastCompletedDate: '' },
-    { name: 'Reading', currentStreak: 4, longestStreak: 8, lastCompletedDate: '' },
-    { name: 'Learning', currentStreak: 7, longestStreak: 21, lastCompletedDate: '' },
-    { name: 'Meditation', currentStreak: 2, longestStreak: 10, lastCompletedDate: '' },
-    { name: 'Sleep', currentStreak: 6, longestStreak: 14, lastCompletedDate: '' },
-    { name: 'Coding', currentStreak: 9, longestStreak: 30, lastCompletedDate: '' }
+    { name: 'Cold Calling', currentStreak: 0, longestStreak: 0, lastCompletedDate: '' },
+    { name: 'Exercise', currentStreak: 0, longestStreak: 0, lastCompletedDate: '' },
+    { name: 'Reading', currentStreak: 0, longestStreak: 0, lastCompletedDate: '' },
+    { name: 'Learning', currentStreak: 0, longestStreak: 0, lastCompletedDate: '' },
+    { name: 'Meditation', currentStreak: 0, longestStreak: 0, lastCompletedDate: '' },
+    { name: 'Sleep', currentStreak: 0, longestStreak: 0, lastCompletedDate: '' },
+    { name: 'Coding', currentStreak: 0, longestStreak: 0, lastCompletedDate: '' }
   ],
   affirmations: [
     'I finish what I start.',
@@ -174,17 +174,17 @@ export const AppStateProvider = ({ children }) => {
     return {
       [today]: {
         morning: [
-          { id: 't-1', title: 'Elite physical workout & meditation', priority: 'High', estimatedTime: 60, completed: true, notes: 'Felt great. Push-ups, pull-ups, and 10 min box breathing.', goalId: 'Become Consistent' }
+          { id: 't-1', title: 'Elite physical workout & meditation', priority: 'High', estimatedTime: 60, completed: false, notes: '', goalId: 'Become Consistent' }
         ],
         afternoon: [
-          { id: 't-2', title: 'Cold calling & outreach campaign', priority: 'High', estimatedTime: 120, completed: false, notes: 'Reach out to 20 business owners on LinkedIn.', goalId: 'Get 10 Clients' },
-          { id: 't-3', title: 'Study AI Agent architectures', priority: 'Medium', estimatedTime: 90, completed: true, notes: 'Read Agentic Workflow guidelines.', goalId: 'Complete AI Course' }
+          { id: 't-2', title: 'Cold calling & outreach campaign', priority: 'High', estimatedTime: 120, completed: false, notes: '', goalId: 'Get 10 Clients' },
+          { id: 't-3', title: 'Study AI Agent architectures', priority: 'Medium', estimatedTime: 90, completed: false, notes: '', goalId: 'Complete AI Course' }
         ],
         evening: [
-          { id: 't-4', title: 'Build lead finder automation script', priority: 'High', estimatedTime: 120, completed: false, notes: 'Connect API to backend scraper.', goalId: 'Complete Lead Finder AI' }
+          { id: 't-4', title: 'Build lead finder automation script', priority: 'High', estimatedTime: 120, completed: false, notes: '', goalId: 'Complete Lead Finder AI' }
         ],
         night: [
-          { id: 't-5', title: 'Read business development book & reflect', priority: 'Low', estimatedTime: 30, completed: false, notes: '15 pages of Atomic Habits.', goalId: 'Become Consistent' }
+          { id: 't-5', title: 'Read business development book & reflect', priority: 'Low', estimatedTime: 30, completed: false, notes: '', goalId: 'Become Consistent' }
         ]
       }
     };

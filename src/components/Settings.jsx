@@ -33,6 +33,28 @@ const Settings = ({ profile, updateProfile }) => {
     setTimeout(() => setIsSaved(false), 3000);
   };
 
+  const handleResetData = () => {
+    if (window.confirm("Are you sure you want to reset all data? This will reset all your streaks, task counts, and goal progress to zero for a clean start.")) {
+      const keys = [
+        'sakshi_os_profile',
+        'sakshi_os_goals',
+        'sakshi_os_streaks',
+        'sakshi_os_affirmations',
+        'sakshi_os_reminders',
+        'sakshi_os_daily_scores',
+        'sakshi_os_journals',
+        'sakshi_os_sudoku',
+        'sakshi_os_tasks',
+        'sakshi_os_theme',
+        'sakshi_os_current_me',
+        'sakshi_os_future_me',
+        'sakshi_os_reasons_why'
+      ];
+      keys.forEach(key => localStorage.removeItem(key));
+      window.location.reload();
+    }
+  };
+
   // Calculate financial freedom progress %
   const incomeProgress = targetIncome > 0 ? Math.min(100, Math.round((currentIncome / targetIncome) * 100)) : 0;
 
@@ -264,6 +286,33 @@ const Settings = ({ profile, updateProfile }) => {
               style={{ minWidth: '140px', justifyContent: 'center' }}
             >
               {theme === 'light' ? 'Light Mode' : 'Dark Mode'}
+            </button>
+          </div>
+        </div>
+
+        {/* System Reset Configuration */}
+        <div className="glass-panel" style={{ display: 'flex', flexDirection: 'column', gap: '20px', borderColor: 'rgba(231, 111, 111, 0.3)' }}>
+          <h2 style={{ fontSize: '1.15rem', margin: 0, fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent-red)' }}>
+            <Shield size={18} style={{ color: 'var(--accent-red)' }} /> Dangerous Zone
+          </h2>
+
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+            <div>
+              <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)' }}>Reset System Data</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                Clear all custom entries, habits, journals, and reset all streaks to zero.
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleResetData}
+              className="glass-button glass-button-secondary"
+              style={{ minWidth: '140px', justifyContent: 'center', color: 'var(--accent-red)', borderColor: 'rgba(231, 111, 111, 0.4)' }}
+              onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(231, 111, 111, 0.1)'}
+              onMouseLeave={(e) => e.currentTarget.style.background = 'var(--bg-secondary)'}
+            >
+              Reset to 0
             </button>
           </div>
         </div>
