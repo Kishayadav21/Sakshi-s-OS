@@ -81,15 +81,12 @@ export const AppStateProvider = ({ children }) => {
 
   // 1. Auth Change Listener
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      setUser(session?.user ?? null);
-      setLoading(false);
-    });
-
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
-      setUser(session?.user ?? null);
+      setUser(prev => {
+        if (prev?.id === session?.user?.id) return prev;
+        return session?.user ?? null;
+      });
       setLoading(false);
     });
 
@@ -97,8 +94,9 @@ export const AppStateProvider = ({ children }) => {
   }, []);
 
   // 2. Fetch Data from Supabase when User is Authenticated
+  const userId = user?.id;
   useEffect(() => {
-    if (user) {
+    if (userId) {
       fetchAllData();
     } else {
       // Clear data states if unauthenticated
@@ -112,7 +110,7 @@ export const AppStateProvider = ({ children }) => {
       setSudoku(PRESETS.sudoku);
       setTasks({});
     }
-  }, [user]);
+  }, [userId]);
 
   const fetchAllData = async () => {
     if (!user) return;
