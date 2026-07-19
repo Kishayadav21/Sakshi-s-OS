@@ -17,6 +17,7 @@ import Login from './components/Login';
 
 function MainLayout() {
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const state = useAppState();
   const { user, loading, logout } = state;
 
@@ -155,8 +156,6 @@ function MainLayout() {
         return <Dashboard {...state} />;
     }
   };
-
-  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
     <div className="app-container">
