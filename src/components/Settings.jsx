@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Settings as SettingsIcon, User, Shield, DollarSign, Quote, Milestone, Save, CheckCircle, Palette } from 'lucide-react';
 import { useAppState } from '../store/localStore';
+import { supabase } from '../supabaseClient';
 
 const Settings = ({ profile, updateProfile }) => {
   const { theme, toggleTheme } = useAppState();
@@ -33,25 +34,25 @@ const Settings = ({ profile, updateProfile }) => {
     setTimeout(() => setIsSaved(false), 3000);
   };
 
-  const handleResetData = () => {
-    if (window.confirm("Are you sure you want to reset all data? This will reset all your streaks, task counts, and goal progress to zero for a clean start.")) {
-      const keys = [
-        'sakshi_os_profile',
-        'sakshi_os_goals',
-        'sakshi_os_streaks',
-        'sakshi_os_affirmations',
-        'sakshi_os_reminders',
-        'sakshi_os_daily_scores',
-        'sakshi_os_journals',
-        'sakshi_os_sudoku',
-        'sakshi_os_tasks',
-        'sakshi_os_theme',
-        'sakshi_os_current_me',
-        'sakshi_os_future_me',
-        'sakshi_os_reasons_why'
-      ];
-      keys.forEach(key => localStorage.removeItem(key));
-      window.location.reload();
+  const handleResetData = async () => {
+    if (window.confirm("Are you sure you want to reset all system data? This will permanently delete your goals, streaks, journals, reminders, and tasks from the cloud database.")) {
+      try {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          await supabase.from('goals').delete().eq('user_id', user.id);
+          await supabase.from('tasks').delete().eq('user_id', user.id);
+          await supabase.from('streaks').delete().eq('user_id', user.id);
+          await supabase.from('journals').delete().eq('user_id', user.id);
+          await supabase.from('affirmations').delete().eq('user_id', user.id);
+          await supabase.from('reminders').delete().eq('user_id', user.id);
+          await supabase.from('daily_scores').delete().eq('user_id', user.id);
+          await supabase.from('sudoku_stats').update({ streak: 0, score: 0, daily_completed_date: '', last_played_date: '' }).eq('user_id', user.id);
+          
+          window.location.reload();
+        }
+      } catch (e) {
+        console.error("Failed to reset database:", e);
+      }
     }
   };
 

@@ -13,12 +13,13 @@ import {
   Settings as SettingsIcon,
   Crown,
   Sun,
-  Moon
+  Moon,
+  LogOut
 } from 'lucide-react';
 import { useAppState } from '../store/localStore';
 
 const Sidebar = ({ activeTab, setActiveTab, profile, streaks, isOpen, setIsOpen }) => {
-  const { theme, toggleTheme } = useAppState();
+  const { theme, toggleTheme, logout } = useAppState();
 
   const codingStreak = streaks?.find(s => s.name === 'Coding')?.currentStreak || 0;
   const maxStreak = streaks?.reduce((max, s) => s.currentStreak > max ? s.currentStreak : max, 0) || 0;
@@ -176,26 +177,50 @@ const Sidebar = ({ activeTab, setActiveTab, profile, streaks, isOpen, setIsOpen 
             <span style={{ fontSize: '0.72rem', opacity: 0.6 }}>Switch</span>
           </button>
 
-          {/* User Info & Streak Badge */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <img 
-              src={profile.avatar || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=256&h=256&fit=crop'} 
-              alt="Profile" 
-              style={{
-                width: '40px',
-                height: '40px',
-                borderRadius: '50%',
-                objectFit: 'cover',
-                border: '2px solid var(--accent)'
-              }}
-            />
-            <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-              <span style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-primary)' }}>{profile.name}</span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem', color: 'var(--accent-orange)' }}>
-                <Flame size={12} fill="var(--accent-orange)" />
-                <span>Streak: {maxStreak}d</span>
+          {/* User Info & Streak Badge & Logout */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', justifyContent: 'space-between', width: '100%' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1 }}>
+              <img 
+                src={profile.avatar || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=256&h=256&fit=crop'} 
+                alt="Profile" 
+                style={{
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '50%',
+                  objectFit: 'cover',
+                  border: '2px solid var(--accent)'
+                }}
+              />
+              <div style={{ display: 'flex', flexDirection: 'column' }}>
+                <span style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-primary)' }}>{profile.name}</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem', color: 'var(--accent-orange)' }}>
+                  <Flame size={12} fill="var(--accent-orange)" />
+                  <span>Streak: {maxStreak}d</span>
+                </div>
               </div>
             </div>
+
+            {/* Logout Trigger Button */}
+            <button
+              onClick={logout}
+              title="Sign Out System"
+              style={{
+                background: 'transparent',
+                border: 'none',
+                color: 'var(--text-secondary)',
+                cursor: 'pointer',
+                padding: '6px',
+                borderRadius: '8px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                transition: 'var(--transition-smooth)'
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.color = 'var(--accent-red)'}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}
+            >
+              <LogOut size={16} />
+            </button>
           </div>
         </div>
       </div>

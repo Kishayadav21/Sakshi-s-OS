@@ -9,13 +9,17 @@ create table public.profiles (
   updated_at timestamp with time zone default timezone('utc'::text, now()) not null,
   name text,
   vision text,
+  margin text,
   mission text,
   life_goal text,
   birthday date,
   current_income numeric default 0,
   target_income numeric default 0,
   favorite_quote text,
-  avatar text
+  avatar text,
+  current_me text[] default array['Struggling to maintain 100% daily consistency.', 'Earning ₹15,000/month in freelancer revenue.', 'Occasionally distracted by social media scrolling.', 'Working out 3 times a week, aiming for elite status.'],
+  future_me text[] default array['Maintaining an unbreakable 95%+ daily execution score.', 'Earning ₹1,00,000+/month with proprietary SaaS products.', 'Laser focus. Deep work blocks are strictly non-negotiable.', 'Physically elite, highly energetic, and mentally bulletproof.'],
+  reasons_why text[] default array['To provide absolute financial runway and security for my loved ones.', 'To build proprietary software that scales value globally.', 'To prove to myself that I possess the discipline to control my own destiny.', 'To break away from corporate constraints and operate with total sovereignty.']
 );
 
 -- 2. GOALS TABLE
@@ -114,7 +118,7 @@ create or replace function public.handle_new_user()
 returns trigger as $$
 begin
   -- 1. Create default profile parameters
-  insert into public.profiles (id, name, vision, mission, life_goal, favorite_quote, avatar)
+  insert into public.profiles (id, name, vision, mission, life_goal, favorite_quote, avatar, current_me, future_me, reasons_why)
   values (
     new.id,
     'Sakshi',
@@ -122,7 +126,10 @@ begin
     'Deliver exceptional value daily through code, maintain peak physical fitness, and master agentic AI.',
     'Become a self-actualized tech builder with multiple active SaaS products and absolute sovereignty.',
     'Discipline equals freedom. Focus is your superpower.',
-    'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=256&h=256&fit=crop'
+    'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=256&h=256&fit=crop',
+    array['Struggling to maintain 100% daily consistency.', 'Earning ₹15,000/month in freelancer revenue.', 'Occasionally distracted by social media scrolling.', 'Working out 3 times a week, aiming for elite status.'],
+    array['Maintaining an unbreakable 95%+ daily execution score.', 'Earning ₹1,00,000+/month with proprietary SaaS products.', 'Laser focus. Deep work blocks are strictly non-negotiable.', 'Physically elite, highly energetic, and mentally bulletproof.'],
+    array['To provide absolute financial runway and security for my loved ones.', 'To build proprietary software that scales value globally.', 'To prove to myself that I possess the discipline to control my own destiny.', 'To break away from corporate constraints and operate with total sovereignty.']
   );
 
   -- 2. Setup initial streaks preset

@@ -13,10 +13,42 @@ import Sudoku from './components/Sudoku';
 import FutureMe from './components/FutureMe';
 import Analytics from './components/Analytics';
 import Settings from './components/Settings';
+import Login from './components/Login';
 
 function MainLayout() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const state = useAppState();
+  const { user, loading, logout } = state;
+
+  if (loading) {
+    return (
+      <div style={{
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: 'var(--bg-main)',
+        color: 'var(--text-primary)',
+        fontFamily: 'var(--font-primary)'
+      }}>
+        <div className="glass-panel" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div style={{
+            width: '20px',
+            height: '20px',
+            border: '2.5px solid var(--accent)',
+            borderTopColor: 'transparent',
+            borderRadius: '50%',
+            animation: 'spin 0.8s linear infinite'
+          }} />
+          <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>Synchronizing System...</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Login />;
+  }
 
   const renderContent = () => {
     switch (activeTab) {

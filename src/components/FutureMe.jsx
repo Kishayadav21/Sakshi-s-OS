@@ -1,71 +1,45 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { User, Eye, Sparkles, Plus, Trash2, Home, Car, Landmark, ArrowRight, Heart } from 'lucide-react';
 
 const FutureMe = ({ profile, updateProfile }) => {
   const [newReason, setNewReason] = useState('');
   
-  // Custom lists stored in profile or defaults
-  const [currentMeHabits, setCurrentMeHabits] = useState(() => {
-    const saved = localStorage.getItem('sakshi_os_current_me');
-    return saved ? JSON.parse(saved) : [
-      'Struggling to maintain 100% daily consistency.',
-      'Earning ₹15,000/month in freelancer revenue.',
-      'Occasionally distracted by social media scrolling.',
-      'Working out 3 times a week, aiming for elite status.'
-    ];
-  });
-
-  const [futureMeHabits, setFutureMeHabits] = useState(() => {
-    const saved = localStorage.getItem('sakshi_os_future_me');
-    return saved ? JSON.parse(saved) : [
-      'Maintaining an unbreakable 95%+ daily execution score.',
-      'Earning ₹1,00,000+/month with proprietary SaaS products.',
-      'Laser focus. Deep work blocks are strictly non-negotiable.',
-      'Physically elite, highly energetic, and mentally bulletproof.'
-    ];
-  });
-
-  const [reasonsWhy, setReasonsWhy] = useState(() => {
-    const saved = localStorage.getItem('sakshi_os_reasons_why');
-    return saved ? JSON.parse(saved) : [
-      'To provide absolute financial runway and security for my loved ones.',
-      'To build proprietary software that scales value globally.',
-      'To prove to myself that I possess the discipline to control my own destiny.',
-      'To break away from corporate constraints and operate with total sovereignty.'
-    ];
-  });
-
-  useEffect(() => {
-    localStorage.setItem('sakshi_os_current_me', JSON.stringify(currentMeHabits));
-  }, [currentMeHabits]);
-
-  useEffect(() => {
-    localStorage.setItem('sakshi_os_future_me', JSON.stringify(futureMeHabits));
-  }, [futureMeHabits]);
-
-  useEffect(() => {
-    localStorage.setItem('sakshi_os_reasons_why', JSON.stringify(reasonsWhy));
-  }, [reasonsWhy]);
+  // Extract custom lists directly from global profile sync context
+  const currentMeHabits = profile.currentMe || [];
+  const futureMeHabits = profile.futureMe || [];
+  const reasonsWhy = profile.reasonsWhy || [];
 
   const handleAddReason = (e) => {
     e.preventDefault();
     if (!newReason.trim()) return;
-    setReasonsWhy(prev => [...prev, newReason.trim()]);
+    updateProfile({
+      ...profile,
+      reasonsWhy: [...reasonsWhy, newReason.trim()]
+    });
     setNewReason('');
   };
 
   const handleRemoveReason = (idx) => {
-    setReasonsWhy(prev => prev.filter((_, i) => i !== idx));
+    updateProfile({
+      ...profile,
+      reasonsWhy: reasonsWhy.filter((_, i) => i !== idx)
+    });
   };
 
   const handleAddCurrentMe = (text) => {
     if (!text.trim()) return;
-    setCurrentMeHabits(prev => [...prev, text]);
+    updateProfile({
+      ...profile,
+      currentMe: [...currentMeHabits, text.trim()]
+    });
   };
 
   const handleAddFutureMe = (text) => {
     if (!text.trim()) return;
-    setFutureMeHabits(prev => [...prev, text]);
+    updateProfile({
+      ...profile,
+      futureMe: [...futureMeHabits, text.trim()]
+    });
   };
 
   return (
